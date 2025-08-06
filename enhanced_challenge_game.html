@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 لعبة التحدي الذكية - 30 ثانية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --accent-color: #f093fb;
+            --success-color: #4ade80;
+            --danger-color: #f87171;
+            --warning-color: #fbbf24;
+            --text-light: #ffffff;
+            --text-dark: #1f2937;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            --border-radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            min-height: 100vh;
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: var(--shadow);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .btn {
+            background: linear-gradient(45deg, var(--accent-color), var(--warning-color));
+            color: var(--text-light);
+            border: none;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin: 5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-success {
+            background: linear-gradient(45deg, var(--success-color), #22c55e);
+        }
+
+        .btn-danger {
+            background: linear-gradient(45deg, var(--danger-color), #ef4444);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #6b7280, #4b5563);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .challenge-display {
+            text-align: center;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .challenge-text {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .timer {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: pulse 1s infinite;
+        }
+
+        .timer.warning {
+            color: var(--warning-color);
+            animation: shake 0.5s infinite;
+        }
+
+        .timer.danger {
+            color: var(--danger-color);
+            animation: shake 0.3s infinite;
+        }
+
+        .player-info {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .player-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        .round-info {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        .score-board {
+            margin: 20px 0;
+        }
+
+        .score-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            margin: 8px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .score-item.winner {
+            background: linear-gradient(45deg, var(--success-color), #22c55e);
+            transform: scale(1.02);
+            box-shadow: 0 4px 15px rgba(74, 222, 128, 0.3);
+        }
+
+        .winner-announcement {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 20px 0;
+            padding: 20px;
+            background: linear-gradient(45deg, var(--success-color), #22c55e);
+            border-radius: 12px;
+            animation: bounce 1s infinite;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        .difficulty-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .difficulty-btn {
+            padding: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            background: transparent;
+            color: var(--text-light);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .difficulty-btn.active {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .timer {
+                font-size: 2.5rem;
+            }
+            
+            .challenge-text {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 لعبة التحدي الذكية</h1>
+            <p>اختبر مهاراتك في 30 ثانية مليئة بالإثارة والمرح!</p>
+        </div>
+
+        <!-- شاشة الإعداد -->
+        <div id="setupScreen" class="card">
+            <div class="form-group">
+                <label for="playerCount">عدد اللاعبين (1-8):</label>
+                <input type="number" id="playerCount" class="form-control" min="1" max="8" value="1">
+            </div>
+            
+            <div class="form-group">
+                <label for="roundCount">عدد الجولات:</label>
+                <select id="roundCount" class="form-control">
+                    <option value="3">3 جولات</option>
+                    <option value="5" selected>5 جولات</option>
+                    <option value="7">7 جولات</option>
+                    <option value="10">10 جولات</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>مستوى الصعوبة:</label>
+                <div class="difficulty-selector">
+                    <button type="button" class="difficulty-btn" data-difficulty="easy">سهل</button>
+                    <button type="button" class="difficulty-btn active" data-difficulty="medium">متوسط</button>
+                    <button type="button" class="difficulty-btn" data-difficulty="hard">صعب</button>
+                </div>
+            </div>
+
+            <button class="btn" onclick="setupPlayers()">التالي ⬅️</button>
+        </div>
+
+        <!-- شاشة إدخال أسماء اللاعبين -->
+        <div id="playersScreen" class="card hidden">
+            <h2 style="text-align: center; margin-bottom: 20px;">أدخل أسماء اللاعبين</h2>
+            <div id="playersContainer"></div>
+            <button class="btn" onclick="startGame()">ابدأ اللعبة 🚀</button>
+        </div>
+
+        <!-- شاشة اللعب -->
+        <div id="gameScreen" class="card hidden">
+            <div class="player-info">
+                <div class="player-name" id="currentPlayer"></div>
+                <div class="round-info" id="roundInfo"></div>
+            </div>
+            
+            <div class="challenge-display">
+                <div class="challenge-text" id="challengeText"></div>
+                <div class="timer" id="timer">30</div>
+            </div>
+
+            <div style="text-align: center;">
+                <button class="btn" id="startBtn" onclick="startChallenge()">ابدأ التحدي ⏰</button>
+                
+                <div id="resultButtons" class="hidden">
+                    <button class="btn btn-success" onclick="recordResult(true)">✅ نجح</button>
+                    <button class="btn btn-danger" onclick="recordResult(false)">❌ فشل</button>
+                    <button class="btn btn-secondary" onclick="skipChallenge()">⏭️ تخطي</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- شاشة النتائج -->
+        <div id="resultsScreen" class="card hidden">
+            <h2 style="text-align: center; margin-bottom: 20px;">🏆 النتائج النهائية</h2>
+            
+            <div id="winnerAnnouncement" class="winner-announcement"></div>
+            
+            <div class="score-board" id="scoreBoard"></div>
+            
+            <div class="stats" id="gameStats"></div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn" onclick="restartGame()">🔄 لعبة جديدة</button>
+                <button class="btn btn-secondary" onclick="showStats()">📊 إحصائيات مفصلة</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات التحديات مقسمة حسب الصعوبة
+        const challenges = {
+            easy: [
+                "🙌 صفق 20 مرة بسرعة",
+                "😊 ابتسم لمدة 10 ثوانٍ",
+                "👋 لوح بيدك 15 مرة",
+                "🎵 غنِ 'لا لا لا' لمدة 10 ثوانٍ",
+                "👀 ارمش 30 مرة",
+                "🤗 احضن نفسك 3 مرات",
+                "👍 ارفع إبهامك 10 مرات",
+                "💨 انفخ 5 قبلات في الهواء",
+                "🙋‍♂️ ارفع يدك وقل 'مرحبا' 5 مرات",
+                "🎭 اعمل وجه مضحك لمدة 5 ثوانٍ"
+            ],
+            medium: [
+                "🏃‍♂️ اقفز في مكانك 25 مرة",
+                "🕺 ارقص لمدة 15 ثانية",
+                "🦵 قف على رجل واحدة لمدة 20 ثانية",
+                "🤸‍♀️ اعمل 10 تمارين سكوات",
+                "🙃 اجلس وانهض 15 مرة",
+                "🦶 امشِ للخلف 10 خطوات",
+                "🗣️ صرخ 'أنا بطل!' 3 مرات",
+                "🧍‍♂️ قف جامداً لمدة 15 ثانية",
+                "🐒 قلد صوت وحركة قرد",
+                "🦁 قلد صوت أسد بقوة"
+            ],
+            hard: [
+                "🤸‍♀️ اعمل 15 تمرين بلانك",
+                "🏃‍♂️ اجري في المكان لمدة 25 ثانية",
+                "🕺 ارقص رقصة معقدة لمدة 20 ثانية",
+                "🦵 قف على رجل واحدة مع إغلاق العينين لمدة 15 ثانية",
+                "🤹‍♂️ قلد حركة مهرج معقدة",
+                "🎭 مثل مشهد درامي لمدة 20 ثانية",
+                "🗣️ اقرأ الأبجدية بالعكس",
+                "🧮 اعد من 100 إلى 80 بالعكس",
+                "🎤 غنِ أغنية كاملة في 25 ثانية",
+                "🤸‍♀️ اعمل حركة رياضية معقدة"
+            ]
+        };
+
+        // متغيرات اللعبة
+        let gameState = {
+            players: [],
+            scores: [],
+            currentPlayer: 0,
+            currentRound: 1,
+            totalRounds: 5,
+            difficulty: 'medium',
+            gameStats: {
+                totalChallenges: 0,
+                successfulChallenges: 0,
+                skippedChallenges: 0,
+                startTime: null,
+                endTime: null
+            },
+            timerInterval: null,
+            currentTime: 30
+        };
+
+        // إعداد اللاعبين
+        function setupPlayers() {
+            const playerCount = parseInt(document.getElementById('playerCount').value);
+            const roundCount = parseInt(document.getElementById('roundCount').value);
+            
+            if (playerCount < 1 || playerCount > 8) {
+                alert('يرجى اختيار عدد لاعبين بين 1 و 8');
+                return;
+            }
+
+            gameState.totalRounds = roundCount;
+            gameState.difficulty = document.querySelector('.difficulty-btn.active').dataset.difficulty;
+
+            document.getElementById('setupScreen').classList.add('hidden');
+            
+            const container = document.getElementById('playersContainer');
+            container.innerHTML = '';
+            
+            for (let i = 0; i < playerCount; i++) {
+                const div = document.createElement('div');
+                div.className = 'form-group';
+                div.innerHTML = `
+                    <label>اسم اللاعب ${i + 1}:</label>
+                    <input type="text" class="form-control" id="player${i}" placeholder="أدخل الاسم هنا" required>
+                `;
+                container.appendChild(div);
+            }
+            
+            document.getElementById('playersScreen').classList.remove('hidden');
+        }
+
+        // بدء اللعبة
+        function startGame() {
+            const playerCount = parseInt(document.getElementById('playerCount').value);
+            gameState.players = [];
+            gameState.scores = [];
+            
+            for (let i = 0; i < playerCount; i++) {
+                const name = document.getElementById(`player${i}`).value.trim();
+                if (!name) {
+                    alert(`يرجى إدخال اسم اللاعب ${i + 1}`);
+                    return;
+                }
+                gameState.players.push(name);
+                gameState.scores.push(0);
+            }
+            
+            gameState.gameStats.startTime = new Date();
+            document.getElementById('playersScreen').classList.add('hidden');
+            document.getElementById('gameScreen').classList.remove('hidden');
+            
+            showNextChallenge();
+        }
+
+        // عرض التحدي التالي
+        function showNextChallenge() {
+            document.getElementById('resultButtons').classList.add('hidden');
+            document.getElementById('startBtn').classList.remove('hidden');
+            
+            const playerName = gameState.players[gameState.currentPlayer];
+            const challengeList = challenges[gameState.difficulty];
+            const randomChallenge = challengeList[Math.floor(Math.random() * challengeList.length)];
+            
+            document.getElementById('currentPlayer').textContent = `🎯 دور: ${playerName}`;
+            document.getElementById('roundInfo').textContent = `الجولة ${gameState.currentRound} من ${gameState.totalRounds}`;
+            document.getElementById('challengeText').textContent = randomChallenge;
+            document.getElementById('timer').textContent = '30';
+            document.getElementById('timer').className = 'timer';
+            
+            gameState.currentTime = 30;
+        }
+
+        // بدء التحدي
+        function startChallenge() {
+            document.getElementById('startBtn').classList.add('hidden');
+            gameState.gameStats.totalChallenges++;
+            
+            gameState.timerInterval = setInterval(() => {
+                gameState.currentTime--;
+                const timerElement = document.getElementById('timer');
+                timerElement.textContent = gameState.currentTime;
+                
+                if (gameState.currentTime <= 10) {
+                    timerElement.className = 'timer warning';
+                }
+                if (gameState.currentTime <= 5) {
+                    timerElement.className = 'timer danger';
+                }
+                
+                if (gameState.currentTime <= 0) {
+                    clearInterval(gameState.timerInterval);
+                    timerElement.textContent = 'انتهى الوقت!';
+                    document.getElementById('resultButtons').classList.remove('hidden');
+                }
+            }, 1000);
+        }
+
+        // تسجيل النتيجة
+        function recordResult(success) {
+            clearInterval(gameState.timerInterval);
+            
+            if (success) {
+                gameState.scores[gameState.currentPlayer]++;
+                gameState.gameStats.successfulChallenges++;
+            }
+            
+            nextTurn();
+        }
+
+        // تخطي التحدي
+        function skipChallenge() {
+            clearInterval(gameState.timerInterval);
+            gameState.gameStats.skippedChallenges++;
+            nextTurn();
+        }
+
+        // الانتقال للدور التالي
+        function nextTurn() {
+            gameState.currentPlayer++;
+            
+            if (gameState.currentPlayer >= gameState.players.length) {
+                gameState.currentPlayer = 0;
+                gameState.currentRound++;
+            }
+            
+            if (gameState.currentRound > gameState.totalRounds) {
+                endGame();
+            } else {
+                setTimeout(showNextChallenge, 1000);
+            }
+        }
+
+        // إنهاء اللعبة
+        function endGame() {
+            gameState.gameStats.endTime = new Date();
+            document.getElementById('gameScreen').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.remove('hidden');
+            
+            displayResults();
+        }
+
+        // عرض النتائج
+        function displayResults() {
+            const maxScore = Math.max(...gameState.scores);
+            const winners = gameState.players.filter((_, index) => gameState.scores[index] === maxScore);
+            
+            let winnerText;
+            if (winners.length === 1) {
+                winnerText = `🎉 الفائز: ${winners[0]} 🏆`;
+            } else {
+                winnerText = `🎉 تعادل بين: ${winners.join(' و ')} 🏆`;
+            }
+            
+            document.getElementById('winnerAnnouncement').textContent = winnerText;
+            
+            const scoreBoard = document.getElementById('scoreBoard');
+            scoreBoard.innerHTML = '';
+            
+            gameState.players.forEach((player, index) => {
+                const div = document.createElement('div');
+                div.className = `score-item ${gameState.scores[index] === maxScore ? 'winner' : ''}`;
+                div.innerHTML = `
+                    <span>${player}</span>
+                    <span>${gameState.scores[index]} نقطة</span>
+                `;
+                scoreBoard.appendChild(div);
+            });
+            
+            displayGameStats();
+        }
+
+        // عرض إحصائيات اللعبة
+        function displayGameStats() {
+            const stats = gameState.gameStats;
+            const duration = Math.round((stats.endTime - stats.startTime) / 1000 / 60);
+            const successRate = Math.round((stats.successfulChallenges / stats.totalChallenges) * 100);
+            
+            const statsContainer = document.getElementById('gameStats');
+            statsContainer.innerHTML = `
+                <div class="stat-item">
+                    <div class="stat-value">${duration}</div>
+                    <div class="stat-label">دقيقة</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">${stats.totalChallenges}</div>
+                    <div class="stat-label">إجمالي التحديات</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">${successRate}%</div>
+                    <div class="stat-label">معدل النجاح</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">${stats.skippedChallenges}</div>
+                    <div class="stat-label">تحديات متخطاة</div>
+                </div>
+            `;
+        }
+
+        // إعادة تشغيل اللعبة
+        function restartGame() {
+            gameState = {
+                players: [],
+                scores: [],
+                currentPlayer: 0,
+                currentRound: 1,
+                totalRounds: 5,
+                difficulty: 'medium',
+                gameStats: {
+                    totalChallenges: 0,
+                    successfulChallenges: 0,
+                    skippedChallenges: 0,
+                    startTime: null,
+                    endTime: null
+                },
+                timerInterval: null,
+                currentTime: 30
+            };
+            
+            document.getElementById('resultsScreen').classList.add('hidden');
+            document.getElementById('setupScreen').classList.remove('hidden');
+            
+            // إعادة تعيين القيم الافتراضية
+            document.getElementById('playerCount').value = 1;
+            document.getElementById('roundCount').value = 5;
+            document.querySelectorAll('.difficulty-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector('[data-difficulty="medium"]').classList.add('active');
+        }
+
+        // عرض إحصائيات مفصلة
+        function showStats() {
+            const stats = gameState.gameStats;
+            const duration = Math.round((stats.endTime - stats.startTime) / 1000);
+            const minutes = Math.floor(duration / 60);
+            const seconds = duration % 60;
+            
+            alert(`📊 إحصائيات مفصلة:
+            
+⏱️ مدة اللعبة: ${minutes} دقيقة و ${seconds} ثانية
+🎯 إجمالي التحديات: ${stats.totalChallenges}
+✅ التحديات الناجحة: ${stats.successfulChallenges}
+⏭️ التحديات المتخطاة: ${stats.skippedChallenges}
+📈 معدل النجاح: ${Math.round((stats.successfulChallenges / stats.totalChallenges) * 100)}%
+🏆 أعلى نقاط: ${Math.max(...gameState.scores)}
+📊 متوسط النقاط: ${Math.round(gameState.scores.reduce((a, b) => a + b, 0) / gameState.scores.length)}`);
+        }
+
+        // معالج أحداث أزرار الصعوبة
+        document.querySelectorAll('.difficulty-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.difficulty-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // منع إرسال النموذج عند الضغط على Enter
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
+
